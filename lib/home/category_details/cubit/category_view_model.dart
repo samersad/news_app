@@ -10,7 +10,7 @@ class CategoryViewModel extends Cubit<CategoryState>{
   Future<void> getSources({required String categoryId}) async {
     try{
       emit(CategoryLoadingState());
-    var response= await ApiManger.getSources(categoryId: categoryId);
+    var response= await ApiManger().getSources(categoryId: categoryId);
       if (response.status=="error") {
         emit(CategoryErrorState());
         errorMessage=response.message!;

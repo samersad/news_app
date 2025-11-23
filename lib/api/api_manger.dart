@@ -8,7 +8,7 @@ import 'package:news_app/model/SourceResponse.dart';
 import 'api_constants.dart';
 class ApiManger{
   //https://newsapi.org/v2/top-headlines/sources?apiKey=6c3d95648f21488da14510b0df98ffac
-  static Future<SourceResponse> getSources({required String categoryId, String q="" }) async {
+   Future<SourceResponse> getSources({required String categoryId, String q="" }) async {
     Uri url=Uri.https(ApiConstants.baseUrl,EndPoints.sourceApi, {
       "apiKey": ApiConstants.apiKey,
       "category":categoryId,
@@ -27,7 +27,7 @@ class ApiManger{
 
   }
 
-  static Future<NewsResponse> getNews({
+   Future<NewsResponse> getNews({
     String sourceId = "", String q = "", int page = 1, int pageSize = 20,
   }) async {
     Uri uri = Uri.https(ApiConstants.baseUrl, EndPoints.newsApi, {

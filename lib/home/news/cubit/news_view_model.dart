@@ -14,7 +14,7 @@ class NewsViewModel extends Cubit<NewsStates> {
   }) async {
     emit(NewsLoadingState());
     try {
-      final response = await ApiManger.getNews(
+      final response = await ApiManger().getNews(
         sourceId: sourceId,
         q: q,
         page: page,
