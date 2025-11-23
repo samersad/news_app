@@ -1,8 +1,10 @@
 import 'package:hive/hive.dart';
+import 'package:injectable/injectable.dart';
 import '../../../../../../model/SourceResponse.dart';
 import '../source_local_data_source.dart';
 
 //http
+@Injectable(as:SourceLocalDataSource )
 class SourceLocalDataSourceImpl implements SourceLocalDataSource{
   @override
   Future<SourceResponse> getSource(String categoryId) async {

@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:news_app/api/api_manger.dart';
 import 'package:news_app/data/repository/sources/data_sources/local/source_local_data_source.dart';
 import 'package:news_app/data/repository/sources/data_sources/remote/impl/source_remote_data_impl.dart';
@@ -7,8 +8,9 @@ import 'package:news_app/data/repository/sources/repository/impl/sourec_reposito
 import 'package:news_app/data/repository/sources/repository/source_repository.dart';
 import 'package:news_app/model/SourceResponse.dart';
 import 'category_states.dart';
+@injectable
 class CategoryViewModel extends Cubit<CategoryState>{
-  late SourceRepository sourceRepository;
+   SourceRepository sourceRepository;
 
   CategoryViewModel({required this.sourceRepository}):super(CategoryLoadingState());
   List<Source>? sourcesList;

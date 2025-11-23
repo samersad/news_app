@@ -13,6 +13,8 @@ import 'package:provider/provider.dart';
 import 'api/my_bloc_observer.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'di/di_injectable.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
@@ -20,6 +22,7 @@ void main() async {
   Hive.init(appDocumentsDir.path);
   Hive.registerAdapter(SourceResponseAdapter());
   Hive.registerAdapter(SourceAdapter());
+  configureDependencies();
 
   runApp(  MultiProvider(
       providers: [

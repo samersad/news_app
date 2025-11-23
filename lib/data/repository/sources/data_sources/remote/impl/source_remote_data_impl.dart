@@ -1,8 +1,10 @@
+import 'package:injectable/injectable.dart';
 import 'package:news_app/api/api_manger.dart';
 import 'package:news_app/data/repository/sources/data_sources/remote/source_remote_data_source.dart';
 import 'package:news_app/model/SourceResponse.dart';
 
 //http
+@Injectable(as:SourceRemoteDataSource )
 class SourceRemoteDataSourceImpl implements SourceRemoteDataSource{
   ApiManger apiManger;
   SourceRemoteDataSourceImpl ({ required this.apiManger});

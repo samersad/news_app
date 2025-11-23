@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/di/di_injectable.dart';
 import 'package:news_app/home/news/buttomSheet.dart';
 import 'package:news_app/home/news/cubit/news_states.dart';
 import 'package:news_app/home/news/cubit/news_view_model.dart';
@@ -20,7 +21,7 @@ class NewsWidget extends StatefulWidget {
   State<NewsWidget> createState() => _NewsWidgetState();
 }
 class _NewsWidgetState extends State<NewsWidget> {
-   NewsViewModel viewModel =NewsViewModel(newsRepository: injectNewsRepository());
+   NewsViewModel viewModel =getIt<NewsViewModel>();
   @override
   void didUpdateWidget(covariant NewsWidget oldWidget) {    //build when we change source or search
     super.didUpdateWidget(oldWidget);
