@@ -3,9 +3,9 @@ import 'package:news_app/data/repository/sources/data_sources/remote/source_remo
 import 'package:news_app/model/SourceResponse.dart';
 
 //http
-class SourceRemoteDataImpl implements SourceRemoteDataSource{
+class SourceRemoteDataSourceImpl implements SourceRemoteDataSource{
   ApiManger apiManger;
-  SourceRemoteDataImpl ({ required this.apiManger});
+  SourceRemoteDataSourceImpl ({ required this.apiManger});
   @override
   Future<SourceResponse> getSources(String categoryId) {
     return apiManger.getSources(categoryId: categoryId);
@@ -13,14 +13,14 @@ class SourceRemoteDataImpl implements SourceRemoteDataSource{
   
 }
 //dio
-class SourceRemoteDataImpl1 implements SourceRemoteDataSource {
-  @override
-  Future<SourceResponse> getSources(String categoryId) {
-    // TODO: implement getSources
-    throw UnimplementedError();
-  }
-
-}
+// class SourceRemoteDataImpl1 implements SourceRemoteDataSource {
+//   @override
+//   Future<SourceResponse> getSources(String categoryId) {
+//     // TODO: implement getSources
+//     throw UnimplementedError();
+//   }
+//
+// }
 //retrofit
 class SourceRemoteDataImpl2 implements SourceRemoteDataSource {
   @override

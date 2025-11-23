@@ -5,6 +5,7 @@ import 'package:news_app/home/news/cubit/news_states.dart';
 import 'package:news_app/home/news/cubit/news_view_model.dart';
 import 'package:news_app/model/SourceResponse.dart';
 import 'package:news_app/utils/app_colors.dart';
+import '../../di/di.dart';
 import 'news_item.dart';
 
 class NewsWidget extends StatefulWidget {
@@ -19,7 +20,7 @@ class NewsWidget extends StatefulWidget {
   State<NewsWidget> createState() => _NewsWidgetState();
 }
 class _NewsWidgetState extends State<NewsWidget> {
-   NewsViewModel viewModel =NewsViewModel();
+   NewsViewModel viewModel =NewsViewModel(newsRepository: injectNewsRepository());
   @override
   void didUpdateWidget(covariant NewsWidget oldWidget) {    //build when we change source or search
     super.didUpdateWidget(oldWidget);

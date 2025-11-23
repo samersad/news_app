@@ -7,6 +7,7 @@ import 'package:news_app/home/category_details/source_tab_widget.dart';
 import 'package:news_app/utils/app_colors.dart';
 import 'package:news_app/utils/app_styles.dart';
 
+import '../../di/di.dart';
 import '../../model/SourceResponse.dart';
 import '../../model/category.dart';
 
@@ -25,7 +26,7 @@ class CategoryDetails extends StatefulWidget {
 }
 
 class _CategoryDetailsState extends State<CategoryDetails> {
-  CategoryViewModel viewModel = CategoryViewModel();
+  CategoryViewModel viewModel = CategoryViewModel(sourceRepository: injectSourceRepository());
   @override
   void initState() {
     // TODO: implement initState

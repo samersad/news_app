@@ -1,10 +1,16 @@
 import 'package:bloc/bloc.dart';
 import 'package:news_app/api/api_manger.dart';
+import 'package:news_app/data/repository/news/data_source/remote/impl/news_remote_data_source_impl.dart';
+import 'package:news_app/data/repository/news/data_source/remote/news_remote_data_source.dart';
+import 'package:news_app/data/repository/news/repository/impl/news_repository_ipml.dart';
+import 'package:news_app/data/repository/news/repository/news_repository.dart';
 import 'package:news_app/home/news/cubit/news_states.dart';
-import '../../../model/NewsResponse.dart';
 
 class NewsViewModel extends Cubit<NewsStates> {
-  NewsViewModel() : super(NewsInitialState());
+  late NewsRepository newsRepository;
+
+
+  NewsViewModel({required this.newsRepository}) : super(NewsInitialState());
 
   Future<void> getNewsBySourceId({
     required String sourceId,
@@ -14,11 +20,8 @@ class NewsViewModel extends Cubit<NewsStates> {
   }) async {
     emit(NewsLoadingState());
     try {
-      final response = await ApiManger().getNews(
-        sourceId: sourceId,
-        q: q,
-        page: page,
-        pageSize: pageSize,
+      final response = await newsRepository.getNewsBySourceId(
+        sourceId,
       );
 
       if (response.status == "error") {

@@ -8,17 +8,17 @@ class SourceRepositoryImpl implements SourceRepository{
   SourceLocalDataSource localDataSource;
   SourceRepositoryImpl({required this.remoteDataSource,required this.localDataSource});
   @override
-  Future<SourceResponse> getSources(String categoryId) async{
+  Future<SourceResponse> getSources({required String categoryId}) async{
     final List<ConnectivityResult> connectivityResult = await (Connectivity().checkConnectivity());
     if (connectivityResult.contains(ConnectivityResult.mobile)||
         (connectivityResult.contains(ConnectivityResult.wifi)) ) {
       var sourceResponse=await remoteDataSource.getSources(categoryId);
       //save it
-      localDataSource.saveSources(sourceResponse);
+      localDataSource.saveSources(sourceResponse,categoryId);
       return sourceResponse;
     }  else{
       return localDataSource.getSource(categoryId);
     }
   }
-  
+
 }
